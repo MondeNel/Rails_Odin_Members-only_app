@@ -1,0 +1,24 @@
+<%# form for creating a secret post %>
+<h1>New secret</h1>
+
+<%= form_with model: @post do |form| %>
+  <% if @post.errors.any? %>
+    <ul>
+      <% @post.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :body %>
+    <%= form.text_area :body, rows: 5 %>
+  </div>
+
+  <%= form.submit "Share secret" %>
+<% end %>
