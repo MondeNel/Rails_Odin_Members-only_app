@@ -1,0 +1,25 @@
+<%= form_with model: post, class: "space-y-5 rounded-lg bg-white p-6 shadow" do |form| %>
+  <% if post.errors.any? %>
+    <div class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+      <p class="mb-2 font-semibold">Please fix the following:</p>
+      <ul class="list-disc space-y-1 pl-5">
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, class: label_classes %>
+    <%= form.text_field :title, autofocus: true, maxlength: 100, class: input_classes %>
+  </div>
+
+  <div>
+    <%= form.label :body, class: label_classes %>
+    <%= form.text_area :body, rows: 6, class: input_classes %>
+  </div>
+
+  <%# Button text becomes "Create Post" / "Update Post" automatically; override for clarity %>
+  <%= form.submit (post.persisted? ? "Update secret" : "Share secret"), class: button_classes %>
+<% end %>

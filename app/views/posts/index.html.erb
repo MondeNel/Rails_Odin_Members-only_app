@@ -1,19 +1,25 @@
+<%# app/views/posts/index.html.erb: public list; author name is members-only %>
 <div class="mx-auto max-w-2xl px-4 py-10">
   <header class="mb-8 flex items-center justify-between">
     <h1 class="text-3xl font-bold text-gray-900">Secrets</h1>
 
     <nav class="flex items-center gap-3 text-sm">
       <% if user_signed_in? %>
+        <%# Show who is logged in; links to the Devise account settings page %>
+        <span class="text-gray-500">Signed in as</span>
+        <%= link_to current_user.name, edit_user_registration_path,
+              class: "max-w-[10rem] truncate font-semibold text-gray-900 hover:underline" %>
+
         <%= link_to "New secret", new_post_path,
               class: "rounded-md bg-indigo-600 px-3 py-2 font-semibold text-white hover:bg-indigo-700" %>
         <%= button_to "Sign out", destroy_user_session_path, method: :delete,
               class: "cursor-pointer rounded-md border border-gray-300 px-3 py-2 text-gray-700 hover:bg-gray-100" %>
       <% else %>
         <%= link_to "Sign in", new_user_session_path,
-            class: "rounded-md bg-emerald-600 px-3 py-2 font-semibold text-white hover:bg-emerald-700" %>
+              class: "rounded-md bg-emerald-600 px-3 py-2 font-semibold text-white hover:bg-emerald-700" %>
         <%= link_to "Sign up", new_user_registration_path,
-            class: "rounded-md bg-indigo-600 px-3 py-2 font-semibold text-white hover:bg-indigo-700" %>
-    <% end %>
+              class: "rounded-md bg-indigo-600 px-3 py-2 font-semibold text-white hover:bg-indigo-700" %>
+      <% end %>
     </nav>
   </header>
 
@@ -26,6 +32,17 @@
         <%# The secret rule: guests never see who wrote it %>
         <% if user_signed_in? %>
           <p class="mt-3 text-sm text-gray-500">By <%= post.user.name %></p>
+        <% end %>
+
+        <%# Only the author sees these controls (the controller enforces this too) %>
+        <% if post.owned_by?(current_user) %>
+          <div class="mt-4 flex items-center gap-4 text-sm">
+            <%= link_to "Edit", edit_post_path(post),
+                  class: "font-medium text-indigo-600 hover:underline" %>
+            <%= button_to "Delete", post_path(post), method: :delete,
+                  form: { data: { turbo_confirm: "Delete this secret permanently?" } },
+                  class: "cursor-pointer font-medium text-red-600 hover:underline" %>
+          </div>
         <% end %>
       </article>
     <% end %>
