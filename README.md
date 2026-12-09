@@ -1,24 +1,12 @@
-# README
+# Members Only
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A small Rails app where signed-in members can post "secrets".
+Anyone can read posts, but only signed-in users see who wrote them.
 
-Things you may want to cover:
+## Stack
+Ruby on Rails, PostgreSQL, Devise, Tailwind CSS
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Setup
+    bundle install
+    bin/rails db:create db:migrate
+    bin/dev
