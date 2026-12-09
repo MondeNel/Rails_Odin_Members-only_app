@@ -19,13 +19,12 @@ class PostsController < ApplicationController
   end
 
   def index
-    # includes(:user) avoids an N+1 query when we print author names
+    # includes(:user) avoids to query when we print author names
     @posts = Post.includes(:user).order(created_at: :desc)
   end
 
   private
 
-  # Strong parameters: whitelist only what users may submit.
   # user_id is deliberately NOT permitted.
   def post_params
     params.require(:post).permit(:title, :body)
