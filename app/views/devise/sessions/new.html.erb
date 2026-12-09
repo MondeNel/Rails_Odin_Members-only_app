@@ -1,26 +1,31 @@
-<h2>Log in</h2>
+<%# Styled log-in form %>
+<div class="mx-auto max-w-md">
+  <h2 class="mb-6 text-2xl font-bold text-gray-900">Log in</h2>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
-
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name),
+               html: { class: "space-y-5 rounded-lg bg-white p-6 shadow" }) do |f| %>
+    <div>
+      <%= f.label :email, class: label_classes %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: input_classes %>
     </div>
+
+    <div>
+      <%= f.label :password, class: label_classes %>
+      <%= f.password_field :password, autocomplete: "current-password", class: input_classes %>
+    </div>
+
+    <%# Only shown when Devise's :rememberable module is enabled %>
+    <% if devise_mapping.rememberable? %>
+      <div class="flex items-center gap-2">
+        <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-gray-300" %>
+        <%= f.label :remember_me, class: "text-sm text-gray-700" %>
+      </div>
+    <% end %>
+
+    <%= f.submit "Log in", class: button_classes %>
   <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
+  <div class="mt-6 space-y-2 text-center text-sm text-indigo-600">
+    <%= render "devise/shared/links" %>
   </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
